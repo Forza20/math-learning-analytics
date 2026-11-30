@@ -50,6 +50,9 @@ No real personal data is collected. Players are anonymous: a random session ID,
 no name, age, login or IP address. Most data comes from simulated players, and
 every row is tagged `source = 'real'` or `'simulated'`.
 
+Installing the game sends one event to GoatCounter so installs can be counted.
+It sets no cookies and carries no session ID.
+
 The browser can only insert rows, and only into allowed columns. It cannot read,
 change or delete data, and it cannot label its rows as simulated.
 See [0001_bronze_answer_events.sql](supabase/migrations/0001_bronze_answer_events.sql).
