@@ -51,6 +51,7 @@ no name, age, login or IP address. Most data comes from simulated players, and
 every row is tagged `source = 'real'` or `'simulated'`.
 
 Installing the game sends one event to GoatCounter so installs can be counted.
+The event says only whether the device is mobile (touch) or desktop.
 It sets no cookies and carries no session ID.
 
 The browser can only insert rows, and only into allowed columns. It cannot read,
