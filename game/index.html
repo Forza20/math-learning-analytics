@@ -1243,10 +1243,11 @@ $("installBtn").onclick = async () => {
   installPrompt = null;
   $("installBtn").classList.add("hidden");
 };
-// Counts installs only: no cookies, no session ID. Not sent on iOS, which has no such event.
+// Counts installs only, split into mobile (touch) and desktop: no cookies, no session ID. Not sent on iOS, which has no such event.
 window.addEventListener("appinstalled", () => {
   $("installBtn").classList.add("hidden");
-  fetch("https://forza20.goatcounter.com/count?p=math-trail-install&t=Math%20Trail%20install&e=true&rnd=" + Math.random(), { mode: "no-cors", keepalive: true }).catch(() => {});
+  const device = window.matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop";
+  fetch("https://forza20.goatcounter.com/count?p=math-trail-install-" + device + "&t=Math%20Trail%20install&e=true&rnd=" + Math.random(), { mode: "no-cors", keepalive: true }).catch(() => {});
 });
 
 // iPhone and iPad have no install prompt: show how to do it by hand.
