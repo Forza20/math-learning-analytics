@@ -183,6 +183,28 @@ unit_tests:
         event_id
         00000000-0000-4000-8000-0000000000a1
 
+  - name: answers_leaves_out_owner_tests
+    description: Real answers on an owner test date (Danish time) are left out; simulated ones stay.
+    model: answers
+    overrides:
+      vars:
+        owner_test_dates: ["2026-11-25"]
+    given:
+      - input: source('bronze', 'answer_events')
+        format: csv
+        rows: |
+          event_id,session_id,source,language,topic,level,question_index,operand_a,operand_b,correct_answer,given_answer,response_ms,client_ts,received_at
+          00000000-0000-4000-8000-000000000301,a0000000-0000-4000-8000-000000000001,real,da,addition,1,1,4,3,7,7,4000,2026-11-24 22:59:00+00,2026-11-24 22:59:01+00
+          00000000-0000-4000-8000-000000000302,a0000000-0000-4000-8000-000000000002,real,da,addition,1,1,4,3,7,7,4000,2026-11-24 23:01:00+00,2026-11-24 23:01:01+00
+          00000000-0000-4000-8000-000000000303,a0000000-0000-4000-8000-000000000003,real,da,addition,1,1,4,3,7,7,4000,2026-11-25 17:01:00+00,2026-11-25 17:01:01+00
+          00000000-0000-4000-8000-000000000304,a0000000-0000-4000-8000-000000000004,simulated,da,addition,1,1,4,3,7,7,4000,2026-11-25 17:01:00+00,2026-11-25 17:01:01+00
+    expect:
+      format: csv
+      rows: |
+        event_id
+        00000000-0000-4000-8000-000000000301
+        00000000-0000-4000-8000-000000000304
+
   - name: answers_sets_rules_version_from_received_at
     model: answers
     overrides:

@@ -17,6 +17,8 @@ vars:
   # Events received earlier were played under rules_version 1.
   rules_v2_from: "2026-11-20 18:04:00+00"
   questions_per_round: 10
+  # Danish dates when the owner tested the game. Real answers received on them are left out.
+  owner_test_dates: ["2026-11-25"]
   # Spam check: more real answers than this in one hour raises a warning.
   spam_events_per_hour: 600
 
