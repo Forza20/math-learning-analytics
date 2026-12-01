@@ -3,6 +3,15 @@
 with source as (
 
     select * from {{ source('bronze', 'answer_events') }}
+    -- Real events from days when the owner only tested the game. Bronze keeps them.
+    {% if var('owner_test_dates') %}
+    where not (
+        source = 'real'
+        and (received_at at time zone 'Europe/Copenhagen')::date in (
+            {%- for d in var('owner_test_dates') %}date '{{ d }}'{{ ', ' if not loop.last }}{% endfor -%}
+        )
+    )
+    {% endif %}
 
 ),
 
