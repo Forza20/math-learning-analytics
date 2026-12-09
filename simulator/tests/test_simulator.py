@@ -1,3 +1,4 @@
+import pathlib
 import random
 import re
 import uuid
@@ -210,3 +211,13 @@ def test_spelling_only_from_its_start_date():
         assert e["given_answer"] is None or re.fullmatch(GIVEN_RE, e["given_answer"])
         assert e["task_type"] is None and e["question_text"] is None
     assert any(e["given_answer"] not in (None, e["word"]) for e in spelling)
+
+
+def test_spelling_seed_matches_word_list():
+    # dbt/seeds/spelling_words.csv drives silver's is_known_question for spelling.
+    import csv
+    seed = pathlib.Path(__file__).resolve().parents[2] / "dbt" / "seeds" / "spelling_words.csv"
+    with seed.open(encoding="utf-8") as f:
+        rows = {(int(r["level"]), r["word"], r["wrong_1"], r["wrong_2"]) for r in csv.DictReader(f)}
+    expected = {(level, *entry) for level, entries in SPELLING_WORDS.items() for entry in entries}
+    assert rows == expected

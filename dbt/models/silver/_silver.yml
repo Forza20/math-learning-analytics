@@ -68,6 +68,12 @@ models:
                 values: ['off_by_one', 'carry_borrow', 'reversed_digits', 'wrong_operation', 'table_neighbor', 'unit_slip', 'implausible', 'other', 'misspelling']
       - name: is_too_fast
         description: Non-skip answered in under 250 ms. Likely not a human.
+      - name: is_known_question
+        description: >
+          The question text, word and given answer are ones the game can produce.
+          False for made-up text sent straight to the API. Such rows stay in silver
+          but are left out of the dashboard (fct_answers.is_analysable).
+        data_tests: [not_null]
       - name: is_clock_skewed
         description: Real event whose device clock is more than an hour off the server.
 

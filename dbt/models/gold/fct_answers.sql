@@ -40,5 +40,6 @@ select
     (a.outcome = 'skipped')::int as skipped_count,
     a.response_ms,
 
-    a.rules_version = 2 and not a.is_too_fast and not a.is_clock_skewed as is_analysable
+    a.rules_version = 2 and not a.is_too_fast and not a.is_clock_skewed
+        and a.is_known_question as is_analysable
 from {{ ref('answers') }} a
