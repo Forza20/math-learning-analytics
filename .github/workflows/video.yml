@@ -17,8 +17,8 @@ jobs:
       run:
         working-directory: video
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
@@ -28,7 +28,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q fonts-inter fonts-cascadia-code
       - run: npm ci
       - name: Get the recording of the real game (game scene)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: gameplay-recording
           path: video/public/gameplay
@@ -44,7 +44,7 @@ jobs:
         run: npx remotion render IntroVideo out/intro.mp4 --crf=20
       - name: Render GIF of the game scene (half size, 15 fps)
         run: npx remotion render IntroVideo out/game.gif --codec=gif --frames=120-329 --scale=0.5 --every-nth-frame=2
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: intro-video
           path: video/out/
@@ -58,8 +58,8 @@ jobs:
       run:
         working-directory: video
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
@@ -78,7 +78,7 @@ jobs:
           sleep 2
           node gameplay/record.mjs
       - name: Share the recording with the intro video job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: gameplay-recording
           path: video/public/gameplay/
@@ -102,7 +102,7 @@ jobs:
           awk -v m="$max" 'BEGIN { exit !(m > -40) }'
       - name: Render README GIF (gameplay clips, 432 px, 10 fps)
         run: npx remotion render GameplayVideo out/gameplay.gif --codec=gif --frames=0-524 --scale=0.4 --every-nth-frame=3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: gameplay-video
           path: |
