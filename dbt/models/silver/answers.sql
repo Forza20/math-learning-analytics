@@ -1,4 +1,5 @@
 -- One row per answered or skipped question, cleaned and classified.
+{%- set fruit = 'banana|strawberry|apple|melon|lolly' %}
 
 with source as (
 
@@ -149,6 +150,31 @@ select
 
     response_ms,
     response_ms < 250 and outcome <> 'skipped' as is_too_fast,
+    -- The browser writes question_text, word and given_answer freely. Only text the
+    -- game itself can produce is known, so made-up text never reaches the public
+    -- dashboard (security audit 2026-12-09). Formats mirror the generators in
+    -- game/index.html; the word list is the spelling_words seed.
+    case
+        when topic in ('addition', 'subtraction', 'multiplication', 'division')
+            then given_answer_raw is null or given_answer_raw ~ '^[0-9]{1,10}$'
+        when topic = 'mixed' then
+            (given_answer_raw is null or given_answer_raw ~ '^[0-9]{1,10}$')
+            and case task_type
+                when 'sequence' then question_text ~ '^[0-9]+(, [0-9]+){3}, \?$'
+                when 'unit' then question_text ~ '^[0-9]+(\.[0-9]+)? (m|cm|km|h|min|kg|g|s|day) = \? (m|cm|km|h|min|kg|g|s|day)$'
+                when 'symbol' then question_text ~ '^(A\+A=[0-9]+; A=\?|A(\+A){1,2}=[0-9]+; A\+B=[0-9]+; B=\?)$'
+                when 'price' then question_text ~ ('^[0-9]+ ({{ fruit }})=[0-9]+; (({{ fruit }})=\?|[0-9]+ ({{ fruit }})\+[0-9]+ ({{ fruit }})=[0-9]+; ({{ fruit }})=\?)$')
+                when 'array' then question_text ~ '^[0-9]+x[0-9]+ grid$'
+                else false
+            end
+        when topic = 'spelling' then exists (
+            select 1 from {{ ref('spelling_words') }} w
+            where w.word = with_outcome.word
+              and (with_outcome.given_answer_raw is null
+                   or with_outcome.given_answer_raw in (w.word, w.wrong_1, w.wrong_2))
+        )
+        else false
+    end as is_known_question,
     answered_at,
     answered_at_local,
     answered_at_local::date as answer_date_local,

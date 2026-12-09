@@ -41,3 +41,6 @@ seeds:
     error_types:
       +column_types:
         rule_order: smallint
+    spelling_words:
+      +column_types:
+        level: smallint
