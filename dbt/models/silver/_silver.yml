@@ -106,6 +106,12 @@ unit_tests:
           00000000-0000-4000-8000-000000000008,40000000-0000-4000-8000-000000000000,real,en,addition,3,1,672,284,956,4547,3000,2026-11-21 15:00:00+00,2026-11-21 15:00:01+00
           00000000-0000-4000-8000-000000000009,40000000-0000-4000-8000-000000000000,real,en,addition,3,2,3,1,4,7,3000,2026-11-21 15:00:00+00,2026-11-21 15:00:01+00
           00000000-0000-4000-8000-000000000010,40000000-0000-4000-8000-000000000000,real,en,addition,3,3,239,104,343,,600,2026-11-21 15:00:00+00,2026-11-21 15:00:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
@@ -139,6 +145,12 @@ unit_tests:
           00000000-0000-4000-8000-000000000108,80000000-0000-4000-8000-000000000000,real,da,mixed,array,3x4 grid,1,8,3,4,12,15,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
           00000000-0000-4000-8000-000000000109,80000000-0000-4000-8000-000000000000,real,da,mixed,unit,1.5 h = ? min,3,9,60,0,90,91,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
           00000000-0000-4000-8000-000000000110,80000000-0000-4000-8000-000000000000,real,da,mixed,price,4 banana=20; banana=?,1,10,20,4,5,9,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
@@ -165,6 +177,12 @@ unit_tests:
           00000000-0000-4000-8000-000000000201,90000000-0000-4000-8000-000000000000,real,da,spelling,hjælp,1,1,5,0,0,hjælp,2000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
           00000000-0000-4000-8000-000000000202,90000000-0000-4000-8000-000000000000,real,da,spelling,hjælp,1,2,5,0,0,jælp,2000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
           00000000-0000-4000-8000-000000000203,90000000-0000-4000-8000-000000000000,real,da,spelling,sammen,2,3,6,0,0,,2000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
@@ -183,6 +201,12 @@ unit_tests:
           event_id,session_id,source,language,topic,level,question_index,operand_a,operand_b,correct_answer,given_answer,response_ms,client_ts,received_at
           00000000-0000-4000-8000-0000000000b2,50000000-0000-4000-8000-000000000000,real,da,addition,1,1,20,30,50,50,2500,2026-11-21 15:00:00+00,2026-11-21 15:00:04+00
           00000000-0000-4000-8000-0000000000a1,50000000-0000-4000-8000-000000000000,real,da,addition,1,1,20,30,50,50,2500,2026-11-21 15:00:00+00,2026-11-21 15:00:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
@@ -204,6 +228,12 @@ unit_tests:
           00000000-0000-4000-8000-000000000302,a0000000-0000-4000-8000-000000000002,real,da,addition,1,1,4,3,7,7,4000,2026-11-24 23:01:00+00,2026-11-24 23:01:01+00
           00000000-0000-4000-8000-000000000303,a0000000-0000-4000-8000-000000000003,real,da,addition,1,1,4,3,7,7,4000,2026-11-25 17:01:00+00,2026-11-25 17:01:01+00
           00000000-0000-4000-8000-000000000304,a0000000-0000-4000-8000-000000000004,simulated,da,addition,1,1,4,3,7,7,4000,2026-11-25 17:01:00+00,2026-11-25 17:01:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
@@ -223,9 +253,46 @@ unit_tests:
           event_id,session_id,source,language,topic,level,question_index,operand_a,operand_b,correct_answer,given_answer,response_ms,client_ts,received_at
           00000000-0000-4000-8000-000000000001,60000000-0000-4000-8000-000000000000,real,da,addition,1,1,4,3,7,7,4000,2026-11-20 17:55:16+00,2026-11-20 17:55:17+00
           00000000-0000-4000-8000-000000000002,70000000-0000-4000-8000-000000000000,real,da,addition,3,1,990,9,999,999,8000,2026-11-20 18:04:43+00,2026-11-20 18:04:44+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
     expect:
       format: csv
       rows: |
         event_id,rules_version
         00000000-0000-4000-8000-000000000001,1
         00000000-0000-4000-8000-000000000002,2
+
+  - name: answers_flags_made_up_question_text
+    description: Text the game cannot produce is not known, so it stays off the dashboard.
+    model: answers
+    given:
+      - input: source('bronze', 'answer_events')
+        format: csv
+        rows: |
+          event_id,session_id,source,language,topic,task_type,question_text,word,level,question_index,operand_a,operand_b,correct_answer,given_answer,response_ms,client_ts,received_at
+          00000000-0000-4000-8000-000000000401,b0000000-0000-4000-8000-000000000000,real,da,mixed,array,3x4 grid,,1,1,3,4,12,12,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+          00000000-0000-4000-8000-000000000402,b0000000-0000-4000-8000-000000000000,real,da,mixed,array,Visit my site now,,1,2,3,4,12,7,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+          00000000-0000-4000-8000-000000000403,b0000000-0000-4000-8000-000000000000,real,da,addition,,,,1,3,4,3,7,hello,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+          00000000-0000-4000-8000-000000000404,b0000000-0000-4000-8000-000000000000,real,da,spelling,,,hjælp,1,4,5,0,0,jælp,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+          00000000-0000-4000-8000-000000000405,b0000000-0000-4000-8000-000000000000,real,da,spelling,,,spam,1,5,4,0,0,spam,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+          00000000-0000-4000-8000-000000000406,b0000000-0000-4000-8000-000000000000,real,da,spelling,,,hjælp,1,6,5,0,0,hejsa,3000,2026-11-22 15:00:00+00,2026-11-22 15:00:01+00
+      - input: ref('spelling_words')
+        format: csv
+        rows: |
+          level,word,wrong_1,wrong_2
+          1,hjælp,jælp,hjelp
+          2,sammen,samen,sammén
+    expect:
+      format: csv
+      rows: |
+        event_id,is_known_question
+        00000000-0000-4000-8000-000000000401,true
+        00000000-0000-4000-8000-000000000402,false
+        00000000-0000-4000-8000-000000000403,false
+        00000000-0000-4000-8000-000000000404,true
+        00000000-0000-4000-8000-000000000405,false
+        00000000-0000-4000-8000-000000000406,false
