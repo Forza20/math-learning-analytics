@@ -160,6 +160,21 @@ shows the old quiz screen and is 40 seconds; the post needs a short clip of the 
   quiz screen, with the events the game sent for those answers beside it. The `render` job
   takes the recording from the `gameplay` job, so both videos show the same round.
 
+**2026-12-19: rate limit per sender, with a short-lived IP hash.** A security review found
+that the shared limit from migration `0004` let one script lock every real player out, and
+that `0004` had never been applied to the live project, so there was no limit at all.
+Migration `0005` limits each sender (120 a minute, 1,000 an hour) below the shared cap
+(600 a minute, 6,000 an hour), and creates the missing trigger.
+- The sender is the `cf-connecting-ip` header. Cloudflare sets it and rejects a request that
+  sends its own; the first part of `x-forwarded-for` can be faked, so it is only a fallback.
+  IPv6 addresses are grouped by /64.
+- This bends the rule "no personal data about children": an IP address is personal data.
+  It is never stored. Only a SHA-256 hash with a random salt is kept, in a schema the API
+  cannot reach; counters are deleted after an hour and the salt is replaced daily (UTC).
+  Nothing reaches bronze, dbt or the dashboard. Chosen over Cloudflare Turnstile, which
+  needs an account and sends browser data about the children to a third party.
+- Accepted limit: an attacker with many IP addresses can still reach the shared cap.
+
 ## Out of scope for v1
 
 Power BI, logins, more data sources, polished game design.
