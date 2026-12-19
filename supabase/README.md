@@ -10,6 +10,7 @@
 
 The project URL and the publishable (anon) key are public by design: the game uses them in the browser.
 The database password and the service role key are secrets. They go in `.env` locally and in GitHub secrets for CI, never in the repo.
+CI logs in as the role `pipeline` (migration `0006`), not as `postgres`. Make a new password with `python tools/new_pipeline_password.py`: it puts the password on the clipboard for the `DBT_PASSWORD` secret and writes only a SCRAM verifier, which is applied with `ALTER ROLE pipeline PASSWORD '<verifier>'`.
 
 ## Migrations
 
@@ -21,6 +22,7 @@ Files in `migrations/` are applied in order with the Supabase SQL editor.
 | `0002_mixed_topic.sql` | 2026-11-22 | Topic `mixed` plus `task_type` and `question_text`. Tested as anon in a rolled-back transaction: a mixed and a classic row insert; mixed without a task, classic with a task and non-ASCII text are rejected |
 | `0003_spelling_topic.sql` | 2026-11-22 | Topic `spelling` plus `word` |
 | `0004_insert_rate_limit.sql` | Never | Found missing on 2026-12-19 (no trigger). Replaced by `0005` |
+| `0006_pipeline_role.sql` | 2026-12-19 | Role `pipeline` for CI. Tested with `set role pipeline` in rolled-back transactions: reads bronze, silver and gold, inserts a simulated row, creates and drops a gold table and a silver view, renames a gold table; inserting a `real` row is rejected by RLS; no rights on auth or ratelimit, no update or delete on bronze. `stats_reader`: connection limit 2, statement timeout 30 s |
 | `0005_per_ip_rate_limit.sql` | 2026-12-19 | Tested as anon in rolled-back transactions: 120 rows from one sender pass, the 121st is blocked; two IPv6 addresses in one /64 share a limit; a faked first part of `x-forwarded-for` makes no new sender. Live REST request: the trigger reads the real headers. No test row stored |
 
 ## Required dashboard setting
