@@ -182,6 +182,11 @@ only (RLS), owns silver and gold, and may create a schema. Its password is made 
 owner's PC and only a SCRAM verifier reaches the database. The same review gave the
 read-only role `stats_reader` a connection limit of 2 and a 30 second statement timeout.
 
+**2026-12-19: an alarm on database size.** The Free plan turns the database read-only
+above 500 MB, and the game would stop saving answers. The dbt test
+`assert_database_size` warns above 250 MB and fails the nightly run above 400 MB, so the
+red run is caught by the daily check of failed GitHub Actions. No manual step.
+
 ## Out of scope for v1
 
 Power BI, logins, more data sources, polished game design.
