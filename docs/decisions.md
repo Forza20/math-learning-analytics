@@ -167,7 +167,7 @@ Migration `0005` limits each sender (120 a minute, 1,000 an hour) below the shar
 (600 a minute, 6,000 an hour), and creates the missing trigger.
 - The sender is the `cf-connecting-ip` header. Cloudflare sets it and rejects a request that
   sends its own; the first part of `x-forwarded-for` can be faked, so it is only a fallback.
-  IPv6 addresses are grouped by /64.
+  IPv6 addresses were grouped by /64; `0007` groups them by /48 (see below).
 - This bends the rule "no personal data about children": an IP address is personal data.
   It is never stored. Only a SHA-256 hash with a random salt is kept, in a schema the API
   cannot reach; counters are deleted after an hour and the salt is replaced daily (UTC).
@@ -181,6 +181,17 @@ database. Migration `0006` adds the role `pipeline`: it reads bronze, inserts si
 only (RLS), owns silver and gold, and may create a schema. Its password is made on the
 owner's PC and only a SCRAM verifier reaches the database. The same review gave the
 read-only role `stats_reader` a connection limit of 2 and a 30 second statement timeout.
+
+**2026-12-19: bot hardening after a load review.** A bot sending 1,000 requests a minute
+costs nothing on the Free plan, but could lose real answers and skew the dashboard.
+- Migration `0007` groups IPv6 senders by /48: one machine can hold a /48 (65,536 /64
+  networks) and would otherwise count as that many senders.
+- A limit hit answers HTTP 429 (SQLSTATE `PT429`) instead of 400. The game keeps those
+  answers in its offline queue and retries every minute, so a flood delays real answers
+  instead of losing them.
+- Silver flags real answers in hours above var `spam_events_per_hour` (`is_burst_hour`),
+  and gold leaves them out of the dashboard. A busy classroom can pass the limit too:
+  the warning test names the hour, and raising the var lets it back in.
 
 **2026-12-19: an alarm on database size.** The Free plan turns the database read-only
 above 500 MB, and the game would stop saving answers. The dbt test

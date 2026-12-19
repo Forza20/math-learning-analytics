@@ -25,5 +25,6 @@ select
     s.is_completed,
     s.quit_after_question,
 
-    s.rules_version = 2 and not s.has_too_fast_answers and not s.has_clock_skew as is_analysable
+    s.rules_version = 2 and not s.has_too_fast_answers and not s.has_clock_skew
+        and not s.has_burst_hour_answers as is_analysable
 from {{ ref('sessions') }} s

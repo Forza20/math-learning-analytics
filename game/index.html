@@ -647,8 +647,12 @@ async function send(event, retriesLeft) {
     await post(event);
     state.sent++;
   } catch (err) {
-    // 4xx means the database rejected the row: retrying won't help.
-    if (err.status && err.status < 500) {
+    // 429 means the rate limit was hit: keep the answer and send it later.
+    // Any other 4xx means the database rejected the row: retrying won't help.
+    if (err.status === 429) {
+      writeQueue([...readQueue(), event]);
+      state.failed = readQueue().length;
+    } else if (err.status && err.status < 500) {
       console.warn("Event rejected:", err);
     } else if (retriesLeft > 0) {
       setTimeout(() => send(event, retriesLeft - 1), 1500);
@@ -684,12 +688,17 @@ async function flushQueue() {
   flushing = true;
   writeQueue([]);
   const left = [];
-  for (const event of queue) {
+  for (let i = 0; i < queue.length; i++) {
     try {
-      await post(event);
+      await post(queue[i]);
       state.sent++;
     } catch (err) {
-      if (!(err.status && err.status < 500)) left.push(event);
+      if (err.status === 429) {
+        // Still limited: keep this answer and the rest for the next try.
+        left.push(...queue.slice(i));
+        break;
+      }
+      if (!(err.status && err.status < 500)) left.push(queue[i]);
     }
   }
   writeQueue([...left, ...readQueue()]);
@@ -1257,6 +1266,7 @@ if (isIOS && !isStandalone) $("iosHint").classList.remove("hidden");
 
 flushQueue();
 window.addEventListener("online", flushQueue);
+setInterval(flushQueue, 60000);  // retry answers held back by the rate limit
 </script>
 </body>
 </html>
