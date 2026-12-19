@@ -76,6 +76,12 @@ models:
         data_tests: [not_null]
       - name: is_clock_skewed
         description: Real event whose device clock is more than an hour off the server.
+      - name: is_burst_hour
+        description: >
+          Real answer received in an hour with more than var spam_events_per_hour
+          real answers. Likely a bot; left out of the dashboard (fct_answers.is_analysable).
+          A busy classroom can also pass the limit: raise the var if that happens.
+        data_tests: [not_null]
 
   - name: sessions
     description: One row per round. A round has up to var questions_per_round questions.

@@ -24,6 +24,7 @@ Files in `migrations/` are applied in order with the Supabase SQL editor.
 | `0004_insert_rate_limit.sql` | Never | Found missing on 2026-12-19 (no trigger). Replaced by `0005` |
 | `0006_pipeline_role.sql` | 2026-12-19 | Role `pipeline` for CI. Tested with `set role pipeline` in rolled-back transactions: reads bronze, silver and gold, inserts a simulated row, creates and drops a gold table and a silver view, renames a gold table; inserting a `real` row is rejected by RLS; no rights on auth or ratelimit, no update or delete on bronze. `stats_reader`: connection limit 2, statement timeout 30 s |
 | `0005_per_ip_rate_limit.sql` | 2026-12-19 | Tested as anon in rolled-back transactions: 120 rows from one sender pass, the 121st is blocked; two IPv6 addresses in one /64 share a limit; a faked first part of `x-forwarded-for` makes no new sender. Live REST request: the trigger reads the real headers. No test row stored |
+| `0007_bot_hardening.sql` | 2026-12-19 | IPv6 senders grouped by /48 and limit hits answer HTTP 429. Tested in a rolled-back transaction: 120 rows from three /64 networks in one /48 pass, the 121st is blocked with `PT429`, another /48 still inserts. Over REST, `PT429` gave HTTP 429 and a bad row still gives 400 |
 
 ## Required dashboard setting
 

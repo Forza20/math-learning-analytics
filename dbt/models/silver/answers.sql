@@ -181,6 +181,13 @@ select
     extract(hour from answered_at_local)::int as answer_hour_local,
     received_at,
     -- Real events should arrive within seconds. Simulated days are loaded later by design.
-    source = 'real' and abs(extract(epoch from received_at - answered_at)) > 3600 as is_clock_skewed
+    source = 'real' and abs(extract(epoch from received_at - answered_at)) > 3600 as is_clock_skewed,
+    -- Real answers received in an hour with more than var spam_events_per_hour of them.
+    -- A bot can send answers at human speed to questions the game really asks, so
+    -- volume is the flag left. Such hours stay in silver and leave the dashboard
+    -- (load review 2026-12-19).
+    source = 'real'
+        and count(*) over (partition by source, date_trunc('hour', received_at))
+            > {{ var('spam_events_per_hour') }} as is_burst_hour
 
 from with_outcome

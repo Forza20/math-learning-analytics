@@ -35,7 +35,8 @@ totals as (
         max(question_index) as last_question_index,
         round(avg(response_ms))::int as avg_response_ms,
         bool_or(is_too_fast) as has_too_fast_answers,
-        bool_or(is_clock_skewed) as has_clock_skew
+        bool_or(is_clock_skewed) as has_clock_skew,
+        bool_or(is_burst_hour) as has_burst_hour_answers
     from answers
     group by session_id
 
@@ -63,6 +64,7 @@ select
     case when t.last_question_index < {{ var("questions_per_round") }} then t.last_question_index end as quit_after_question,
     t.avg_response_ms,
     t.has_too_fast_answers,
-    t.has_clock_skew
+    t.has_clock_skew,
+    t.has_burst_hour_answers
 from first_answer f
 join totals t using (session_id)
