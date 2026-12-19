@@ -19,6 +19,9 @@ Files in `migrations/` are applied in order with the Supabase SQL editor.
 |---|---|---|
 | `0001_bronze_answer_events.sql` | 2026-11-20 | RLS on; anon can insert 11 columns only; anon select and insert of `source` are denied; security advisor clean |
 | `0002_mixed_topic.sql` | 2026-11-22 | Topic `mixed` plus `task_type` and `question_text`. Tested as anon in a rolled-back transaction: a mixed and a classic row insert; mixed without a task, classic with a task and non-ASCII text are rejected |
+| `0003_spelling_topic.sql` | 2026-11-22 | Topic `spelling` plus `word` |
+| `0004_insert_rate_limit.sql` | Never | Found missing on 2026-12-19 (no trigger). Replaced by `0005` |
+| `0005_per_ip_rate_limit.sql` | 2026-12-19 | Tested as anon in rolled-back transactions: 120 rows from one sender pass, the 121st is blocked; two IPv6 addresses in one /64 share a limit; a faked first part of `x-forwarded-for` makes no new sender. Live REST request: the trigger reads the real headers. No test row stored |
 
 ## Required dashboard setting
 
