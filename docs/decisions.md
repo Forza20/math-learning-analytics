@@ -175,6 +175,13 @@ Migration `0005` limits each sender (120 a minute, 1,000 an hour) below the shar
   needs an account and sends browser data about the children to a third party.
 - Accepted limit: an attacker with many IP addresses can still reach the shared cap.
 
+**2026-12-19: the pipeline logs in as its own role.** The simulator, dbt and the dashboard
+export used the `postgres` login, so a leaked GitHub secret meant full control of the
+database. Migration `0006` adds the role `pipeline`: it reads bronze, inserts simulated rows
+only (RLS), owns silver and gold, and may create a schema. Its password is made on the
+owner's PC and only a SCRAM verifier reaches the database. The same review gave the
+read-only role `stats_reader` a connection limit of 2 and a 30 second statement timeout.
+
 ## Out of scope for v1
 
 Power BI, logins, more data sources, polished game design.
