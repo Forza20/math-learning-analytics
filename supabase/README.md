@@ -15,6 +15,7 @@ CI logs in as the role `pipeline` (migration `0006`), not as `postgres`. Make a 
 ## Migrations
 
 Files in `migrations/` are applied in order with the Supabase SQL editor.
+In a new database, run `dbt build` as `postgres` after `0005`: `0006` hands over the silver and gold objects, so they must exist first.
 
 | File | Applied | Verified |
 |---|---|---|
@@ -26,6 +27,7 @@ Files in `migrations/` are applied in order with the Supabase SQL editor.
 | `0005_per_ip_rate_limit.sql` | 2026-12-19 | Tested as anon in rolled-back transactions: 120 rows from one sender pass, the 121st is blocked; two IPv6 addresses in one /64 share a limit; a faked first part of `x-forwarded-for` makes no new sender. Live REST request: the trigger reads the real headers. No test row stored |
 | `0007_bot_hardening.sql` | 2026-12-19 | IPv6 senders grouped by /48 and limit hits answer HTTP 429. Tested in a rolled-back transaction: 120 rows from three /64 networks in one /48 pass, the 121st is blocked with `PT429`, another /48 still inserts. Over REST, `PT429` gave HTTP 429 and a bad row still gives 400 |
 | `0008_reassign_dbt_objects.sql` | 2026-12-19 | 14 silver and gold objects that runs as `postgres` had recreated go back to `pipeline`. Then nightly ran as `pipeline`: 85 of 85 passed, and all 17 objects were still owned by `pipeline` after the rebuild |
+| `0009_stats_reader_role.sql` | Not needed | Describes the role `stats_reader`, which was made by hand and already exists in the live project. Tested 2026-12-26 under another role name in a rolled-back transaction, run twice: same attributes as the live role, reads bronze, no insert, no access to ratelimit or gold |
 
 ## Required dashboard setting
 

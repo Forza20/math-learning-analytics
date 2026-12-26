@@ -68,5 +68,13 @@ alter table gold.mart_task_types        owner to pipeline;
 alter table gold.mart_times_tables      owner to pipeline;
 
 -- stats_reader: at most two sessions, and no query longer than 30 seconds.
-alter role stats_reader connection limit 2;
-alter role stats_reader set statement_timeout = '30s';
+-- The role was made by hand before this file. In a new database it does not exist yet:
+-- 0009 creates it with the same limits.
+do $$
+begin
+    if exists (select 1 from pg_roles where rolname = 'stats_reader') then
+        alter role stats_reader connection limit 2;
+        alter role stats_reader set statement_timeout = '30s';
+    end if;
+end
+$$;
