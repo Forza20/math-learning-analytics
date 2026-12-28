@@ -32,7 +32,7 @@ so a visitor cannot read data, change rows, fake the server time or label rows a
 **What stops someone spamming the table?**
 A trigger on the table limits each sender to 120 answers a minute and 1,000 an hour, and
 all senders together to 600 a minute and 6,000 an hour (migration `0005`). A sender is
-counted per IP address, as a salted hash that is deleted within an hour, so one script
+counted per IP address, as a salted hash that is not stored with the answer, so one script
 cannot use up the quota for real players. Text the game cannot produce never reaches the
 dashboard. The pipeline also protects the analysis: silver flags answers faster than 250 ms
 and clocks that are an hour off, gold excludes flagged rows, and a dbt test warns on
@@ -42,8 +42,9 @@ unusual bursts.
 They are not needed for any question the dashboard answers, and not collecting them is
 the simplest way to protect children's data. A random session ID per round is enough.
 The rate limit needs to tell senders apart, so it keeps a hash of the IP address with a
-salt that changes every day, in a schema the API cannot reach. Counters are deleted after
-an hour, and nothing of it reaches bronze, dbt or the dashboard.
+salt that changes every day, in a schema the API cannot reach. Counters older than an hour
+and salts from earlier days are deleted when the next answer arrives, so the last ones stay
+until someone plays again. Nothing of it reaches bronze, dbt or the dashboard.
 
 ## Pipeline
 

@@ -170,7 +170,8 @@ Migration `0005` limits each sender (120 a minute, 1,000 an hour) below the shar
   IPv6 addresses were grouped by /64; `0007` groups them by /48 (see below).
 - This bends the rule "no personal data about children": an IP address is personal data.
   It is never stored. Only a SHA-256 hash with a random salt is kept, in a schema the API
-  cannot reach; counters are deleted after an hour and the salt is replaced daily (UTC).
+  cannot reach. Counters older than an hour and salts from earlier days (UTC) are deleted
+  when the next answer arrives (wording corrected 2026-12-28).
   Nothing reaches bronze, dbt or the dashboard. Chosen over Cloudflare Turnstile, which
   needs an account and sends browser data about the children to a third party.
 - Accepted limit: an attacker with many IP addresses can still reach the shared cap.
